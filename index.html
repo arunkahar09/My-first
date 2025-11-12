@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>First &hearts; - 3D carousel</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+  <div id="background"></div>
+  <div id="back-wall"></div>
+  <div id="drag-container">
+    <div id="spin-container">
+      <img src="imgs/1s.jpg" alt="">
+      <img src="imgs/2s.jpg" alt="">
+      <img src="imgs/3s.jpg" alt="">
+      <img src="imgs/4s.jpg" alt="">
+      <img src="imgs/5s.jpg" alt="">
+      <img src="imgs/6s.jpg" alt="">
+      <img src="imgs/7s.jpg" alt="">
+
+
+      <!-- <video controls autoplay="autoplay" loop> -->
+        <source src="imgs/29.mp4" type="video/mp4">
+      </video>
+
+      <!-- Text at center of ground -->
+      <p> This &hearts; <mark>Arun Kahar</mark></p>
+    </div>
+    <div id="ground"></div>
+  </div>
+
+  <body>
+    <div id="background"></div> <!-- 🔥 background image ke liye -->
+    <div id="back-wall"></div> <!-- stars aur moon ke liye -->
+
+    <div id="drag-container">
+      ...
+    </div>
+  </body>
+
+
+  <div id="music-container"></div>
+
+
+  <style>
+    .github-corner:hover .octo-arm {
+      animation: octocat-wave 560ms ease-in-out
+    }
+
+    @keyframes octocat-wave {
+
+      0%,
+      100% {
+        transform: rotate(0)
+      }
+
+      20%,
+      60% {
+        transform: rotate(-25deg)
+      }
+
+      40%,
+      80% {
+        transform: rotate(10deg)
+      }
+    }
+
+    @media (max-width:500px) {
+      .github-corner:hover .octo-arm {
+        animation: none
+      }
+
+      .github-corner .octo-arm {
+        animation: octocat-wave 560ms ease-in-out
+      }
+    }
+  </style>
+  <!-- partial -->
+  <script src="./script.js"></script>
+
+</body>

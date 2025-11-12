@@ -1,0 +1,833 @@
+ .github-corner:hover .octo-arm {
+
+      animation: octocat-wave 560ms ease-in-out
+
+    }
+
+
+
+    @keyframes octocat-wave {
+
+
+
+      0%,
+
+      100% {
+
+        transform: rotate(0)
+
+      }
+
+
+
+      20%,
+
+      60% {
+
+        transform: rotate(-25deg)
+
+      }
+
+
+
+      40%,
+
+      80% {
+
+        transform: rotate(10deg)
+
+      }
+
+    }
+
+
+
+    @media (max-width:500px) {
+
+      .github-corner:hover .octo-arm {
+
+        animation: none
+
+      }
+
+
+
+      .github-corner .octo-arm {
+
+        animation: octocat-wave 560ms ease-in-out
+
+      }
+
+    }
+
+  </style>
+
+  <!-- partial -->
+
+  <script src="./script.js"></script>
+
+
+
+</body>
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+}
+
+
+
+html,
+
+body {
+
+  height: 100%;
+
+  touch-action: auto;
+
+}
+
+#background {
+
+  animation: bgMove 20s linear infinite alternate;
+
+}
+
+@keyframes bgMove {
+
+  from { background-position: center top; }
+
+  to { background-position: center bottom; }
+
+}
+
+
+
+@keyframes fadeInOut {
+
+  0%, 100% { opacity: 0; }
+
+  50% { opacity: 1; }
+
+}
+
+#drag-container p {
+
+  animation: fadeInOut 6s infinite ease-in-out;
+
+}
+
+body.day #background {
+
+  background-image: url('imgs/day.jpg');
+
+}
+
+body.night #background {
+
+  background-image: url('imgs/night.jpg');
+
+}
+
+@keyframes shoot {
+
+  0% { transform: translate(0,0); opacity:1; }
+
+  100% { transform: translate(200px,100px); opacity:0; }
+
+}
+
+
+
+/* ==== BODY & 3D VIEW ==== */
+
+body {
+
+  overflow: hidden;
+
+  display: flex;
+
+  background: #111;
+
+  perspective: 1000px;
+
+  transform-style: preserve-3d;
+
+}
+
+
+
+/* ==== MAIN CONTAINER ==== */
+
+#drag-container,
+
+#spin-container {
+
+  position: relative;
+
+  display: flex;
+
+  margin: auto;
+
+  transform-style: preserve-3d;
+
+  transform: rotateX(-10deg);
+
+}
+
+
+
+/* ==== IMAGES/VIDEOS ==== */
+
+#drag-container img,
+
+#drag-container video {
+
+  transform-style: preserve-3d;
+
+  position: absolute;
+
+  left: 0;
+
+  top: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  line-height: 200px;
+
+  font-size: 50px;
+
+  text-align: center;
+
+  box-shadow: 0 0 8px #fff;
+
+  -webkit-box-reflect: below 10px linear-gradient(transparent, transparent, #0005);
+
+}
+
+
+
+#drag-container img:hover,
+
+#drag-container video:hover {
+
+  box-shadow: 0 0 15px #fffd;
+
+  -webkit-box-reflect: below 10px linear-gradient(transparent, transparent, #0007);
+
+}
+
+
+
+/*LABEL BELOW ITEMS*/
+
+#drag-container p {
+
+  font-family: Serif;
+
+  position: absolute;
+
+  top: 100%;
+
+  left: 50%;
+
+  transform: translate(-50%, -50%) rotateX(90deg);
+
+  color: #fff;
+
+}
+
+
+
+/*FLOOR*/
+
+#ground {
+
+  width: 900px;
+
+  height: 900px;
+
+  position: absolute;
+
+  top: 100%;
+
+  left: 50%;
+
+  transform: translate(-50%, -50%) rotateX(90deg);
+
+  background: radial-gradient(center center, farthest-side, rgba(70, 38, 200, 0.359), transparent);
+
+}
+
+
+
+/* MUSIC CONTROLS*/
+
+#music-container {
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  z-index: 100;
+
+}
+
+
+
+/* SPIN ANIMATIONS*/
+
+@keyframes spin {
+
+  from {
+
+    transform: rotateY(0deg);
+
+  }
+
+
+
+  to {
+
+    transform: rotateY(360deg);
+
+  }
+
+}
+
+
+
+@keyframes spinRevert {
+
+  from {
+
+    transform: rotateY(360deg);
+
+  }
+
+
+
+  to {
+
+    transform: rotateY(0deg);
+
+  }
+
+}
+
+
+
+/* --- YEH STYLES AAPKE CODE MEIN THE, LEKIN HTML NAHI THA --- */
+
+/* --- THESE STYLES WERE IN YOUR CODE, BUT THE HTML WAS MISSING --- */
+
+
+
+/*BACK WALL sTARS + MOON*/
+
+#back-wall {
+
+  position: fixed;
+
+  width: 100vw;
+
+  height: 100vh;
+
+  top: 0;
+
+  left: 0;
+
+  z-index: -2;
+
+  background: radial-gradient(ellipse at bottom, #000 0%, #111 100%);
+
+  overflow: hidden;
+
+}
+
+
+
+/*STAR STYLE*/
+
+.star {
+
+  position: absolute;
+
+  background: white;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 6px white;
+
+  animation: twinkle 2s infinite ease-in-out;
+
+}
+
+
+
+/*STAR ANIMATION */
+
+@keyframes twinkle {
+
+
+
+  0%,
+
+  100% {
+
+    opacity: 0.3;
+
+    transform: scale(1);
+
+  }
+
+
+
+  50% {
+
+    opacity: 1;
+
+    transform: scale(1.3);
+
+  }
+
+}
+
+
+
+/*MOON */
+
+.moon {
+
+  position: absolute;
+
+  width: 80px;
+
+  height: 80px;
+
+  top: 10%;
+
+  right: 5%;
+
+  background: radial-gradient(circle at center, #ddd, #aaa);
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 20px #ccc;
+
+  animation: moonFloat 6s ease-in-out infinite alternate;
+
+}
+
+
+
+/* ==== MOON FLOAT ANIMATION ==== */
+
+@keyframes moonFloat {
+
+  from {
+
+    transform: translateY(0);
+
+  }
+
+
+
+  to {
+
+    transform: translateY(10px);
+
+  }
+
+}
+
+
+
+/* GitHub Corner style (aapke code se) */
+
+.github-corner:hover .octo-arm {
+
+  animation: octocat-wave 560ms ease-in-out
+
+}
+
+
+
+@keyframes octocat-wave {
+
+
+
+  0%,
+
+  100% {
+
+    transform: rotate(0)
+
+  }
+
+
+
+  20%,
+
+  60% {
+
+    transform: rotate(-25deg)
+
+  }
+
+
+
+  40%,
+
+  80% {
+
+    transform: rotate(10deg)
+
+  }
+
+}
+
+
+
+@media (max-width:500px) {
+
+  .github-corner:hover .octo-arm {
+
+    animation: none
+
+  }
+
+
+
+  .github-corner .octo-arm {
+
+    animation: octocat-wave 560ms ease-in-out
+
+  }
+
+}
+
+
+
+#background {
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100vw;
+
+  height: 100vh;
+
+  background-image: url('imgs/2.jpg');
+
+  /* 🔥 apni background image ka path */
+
+  background-size: cover;
+
+  /* poori screen me fit karega */
+
+  background-position: center;
+
+  background-repeat: no-repeat;
+
+  z-index: -3;
+
+ 
+
+}
+
+
+
+* {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+    }
+
+
+
+    html, body {
+
+      height: 100%;
+
+      overflow: hidden;
+
+      background: #000;
+
+      perspective: 1000px;
+
+      transform-style: preserve-3d;
+
+    }
+
+
+
+    /* ==== BACKGROUND IMAGE ==== */
+
+    #background {
+
+      position: fixed;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100vw;
+
+      height: 100vh;
+
+      background-image: url('imgs/bg.jpg'); /* 👈 apni image ka path */
+
+      background-size: cover;
+
+      background-position: center;
+
+      background-repeat: no-repeat;
+
+      z-index: -3;
+
+    }
+
+
+
+    /* ==== STARS & MOON ==== */
+
+    #back-wall {
+
+      position: fixed;
+
+      width: 100vw;
+
+      height: 100vh;
+
+      top: 0;
+
+      left: 0;
+
+      z-index: -2;
+
+      overflow: hidden;
+
+      background: radial-gradient(ellipse at bottom, rgba(0,0,0,0.4), transparent);
+
+    }
+
+
+
+    .star {
+
+      position: absolute;
+
+      background: white;
+
+      border-radius: 50%;
+
+      box-shadow: 0 0 6px white;
+
+      animation: twinkle 2s infinite ease-in-out;
+
+    }
+
+
+
+    @keyframes twinkle {
+
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+
+      50% { opacity: 1; transform: scale(1.3); }
+
+    }
+
+
+
+    .moon {
+
+      position: absolute;
+
+      width: 80px;
+
+      height: 80px;
+
+      top: 10%;
+
+      right: 5%;
+
+      background: radial-gradient(circle at center, #eee, #aaa);
+
+      border-radius: 50%;
+
+      box-shadow: 0 0 20px #ccc;
+
+      animation: moonFloat 6s ease-in-out infinite alternate;
+
+    }
+
+
+
+    @keyframes moonFloat {
+
+      from { transform: translateY(0); }
+
+      to { transform: translateY(10px); }
+
+    }
+
+
+
+    /* ==== 3D CAROUSEL ==== */
+
+    #drag-container, #spin-container {
+
+      position: relative;
+
+      display: flex;
+
+      margin: auto;
+
+      transform-style: preserve-3d;
+
+      transform: rotateX(-10deg);
+
+      z-index: 10;
+
+    }
+
+
+
+    #drag-container img, #drag-container video {
+
+      position: absolute;
+
+      left: 0;
+
+      top: 0;
+
+      width: 120px;
+
+      height: 170px;
+
+      object-fit: cover;
+
+      box-shadow: 0 0 8px #fff;
+
+      border-radius: 10px;
+
+      -webkit-box-reflect: below 10px linear-gradient(transparent, transparent, #0005);
+
+      transition: box-shadow 0.3s;
+
+    }
+
+
+
+    #drag-container img:hover, #drag-container video:hover {
+
+      box-shadow: 0 0 15px #fffd;
+
+    }
+
+
+
+    #drag-container p {
+
+      position: absolute;
+
+      top: 100%;
+
+      left: 50%;
+
+      transform: translate(-50%, -50%) rotateX(90deg);
+
+      color: #fff;
+
+      font-family: cursive;
+
+      font-size: 1.2rem;
+
+    }
+
+
+
+    #ground {
+
+      width: 900px;
+
+      height: 900px;
+
+      position: absolute;
+
+      top: 100%;
+
+      left: 50%;
+
+      transform: translate(-50%, -50%) rotateX(90deg);
+
+      background: radial-gradient(circle, rgba(70, 38, 200, 0.4), transparent);
+
+    }
+
+
+
+    @keyframes spin {
+
+      from { transform: rotateY(0deg); }
+
+      to { transform: rotateY(360deg); }
+
+    }
+
+
+
+    @keyframes spinRevert {
+
+      from { transform: rotateY(360deg); }
+
+      to { transform: rotateY(0deg); }
+
+    }
+
+    @keyframes pulse {
+
+  0%, 100% { transform: scale(1); }
+
+  50% { transform: scale(1.1); }
+
+}
+
+
+
+.pulse {
+
+  animation: pulse 1s infinite ease-in-out;
+
+}
+
+@keyframes glow {
+
+  0% { box-shadow: 0 0 10px #fff; }
+
+  50% { box-shadow: 0 0 20px #0ff; }
+
+  100% { box-shadow: 0 0 10px #fff; }
+
+}
+
+#spin-container img {
+    animation: glow 3s infinite ease-in-out;
+
+}
+  
